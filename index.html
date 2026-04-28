@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bookie Flight</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://googleapis.com" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <div class="container nav">
+            <div class="logo">Bookie<span>FLight</span></div>
+            <div id="auth-status">Not Signed In</div>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        
+        <section id="step-auth" class="view active">
+            <div class="glass-card auth-box">
+                <h1>Create Account</h1>
+                <p>Join Bookie Flight to access global routes.</p>
+                <div class="input-group">
+                    <input type="text" id="reg-name" placeholder="Full Name">
+                    <input type="email" id="reg-email" placeholder="Email Address">
+                    <input type="password" id="reg-pass" placeholder="Create Password">
+                    <button class="btn-primary full" onclick="registerUser()">Create Account</button>
+                </div>
+            </div>
+        </section>
+
+        
+        <section id="step-search" class="view">
+            <div class="hero-text">
+                <h1>Where to, <span id="user-welcome">Explorer</span>?</h1>
+            </div>
+            <div class="glass-card">
+                <div class="search-bar">
+                    <div class="field">
+                        <label>Destination Country</label>
+                        <input type="text" id="country-search" placeholder="Type a country (e.g. Japan, USA, France...)" onkeyup="filterFlights()">
+                    </div>
+                </div>
+                <div id="flight-results" class="results-grid">
+                    
+                </div>
+            </div>
+        </section>
+
+        
+        <section id="step-pay" class="view">
+            <div class="payment-container">
+                <div class="glass-card">
+                    <h2>Secure Payment</h2>
+                    <div id="order-summary" class="summary"></div>
+                    <div class="payment-methods">
+                        <label class="pay-option">
+                            <input type="radio" name="pay" checked> Credit Card
+                        </label>
+                        <label class="pay-option">
+                            <input type="radio" name="pay"> PayPal
+                        </label>
+                    </div>
+                    <input type="text" placeholder="Card Number" class="pay-input">
+                    <div class="row">
+                        <input type="text" placeholder="Exp Date" class="pay-input">
+                        <input type="text" placeholder="CVV" class="pay-input">
+                    </div>
+                    <button class="btn-primary full" onclick="processFinalPayment()">Pay Now</button>
+                </div>
+            </div>
+        </section>
+
+        
+        <section id="step-success" class="view">
+            <div class="success-card">
+                <div class="badge">✓</div>
+                <h1>Booking Successful!</h1>
+                <p>A confirmation has been sent to your email.</p>
+                <button class="btn-outline" onclick="location.reload()">Return Home</button>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
